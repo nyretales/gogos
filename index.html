@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gogos Mattumpu — Pesan Online</title>
+<meta name="description" content="Pilih makanan dan minuman Gogos Mattumpu, lalu pesan lewat WhatsApp.">
+<meta name="theme-color" content="#ffd6e6">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app" id="app">
+  <header>
+    <button class="icon" id="reset" aria-label="Kosongkan pesanan">↻</button>
+    <img src="assets/logo.webp" alt="Gogos Mattumpu" class="logo">
+    <button class="icon" id="bag" aria-label="Lihat keranjang">
+      <svg viewBox="0 0 24 24"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+      <b class="badge" id="badge" hidden>0</b>
+    </button>
+  </header>
+
+  <nav class="tabs" role="tablist" data-tab="makanan">
+    <span class="pill"></span>
+    <button role="tab" data-cat="makanan" aria-selected="true">Makanan</button>
+    <button role="tab" data-cat="minuman" aria-selected="false">Minuman</button>
+  </nav>
+
+  <section class="stage">
+    <h1>Pilih <em id="catWord">makananmu</em></h1>
+    <div class="hero" id="hero"></div>
+    <div class="wheel" id="wheel" tabindex="0" role="listbox" aria-label="Daftar menu, geser atas bawah"></div>
+    <div class="info">
+      <div class="text" id="text" aria-live="polite">
+        <small id="count"></small>
+        <h2 id="name"></h2>
+        <p><span id="price"></span><span id="inCart"></span></p>
+      </div>
+      <div class="qty">
+        <button class="round minus" id="minus" aria-label="Kurangi">−</button>
+        <button class="round plus" id="plus" aria-label="Tambah ke pesanan">+</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cartbar">
+    <button class="summary" id="summary">
+      <span id="items">Keranjang kosong</span>
+      <strong id="total">Rp0</strong>
+    </button>
+    <button class="order" id="order" disabled>Order</button>
+  </footer>
+
+  <div class="shade" id="shade" hidden></div>
+  <aside class="sheet" id="sheet" aria-label="Rincian pesanan" inert>
+    <div class="sheethead"><h3>Pesananmu</h3><button class="icon" id="close" aria-label="Tutup">✕</button></div>
+    <ul id="list"></ul>
+    <input id="buyer" placeholder="Nama pemesan (opsional)" autocomplete="name">
+    <input id="note" placeholder="Catatan / alamat antar (opsional)">
+    <div class="sum"><span>Total</span><strong id="total2">Rp0</strong></div>
+    <button class="order wide" id="order2" disabled>Order via WhatsApp</button>
+  </aside>
+</main>
+<script src="menu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
