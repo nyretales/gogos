@@ -120,3 +120,9 @@ input::placeholder{color:#a3567c}
 @media (max-height:640px){.hero{bottom:104px}.info{padding-block:4px}.cartbar{padding:5px}.order{height:44px}}
 .wheel{bottom:100px}
 @media (max-height:640px){.wheel{top:20px;bottom:92px}}
+
+/* ikon nasi kotak: tampilkan bagian isi kotak saja */
+.item img[src*="nasi"],.item img[src*="ayam"],#list img[src*="nasi"],#list img[src*="ayam"]{object-fit:cover;object-position:50% 100%}
+.item img[src*="nasi"],.item img[src*="ayam"]{height:60%}
+#list img[src*="nasi"],#list img[src*="ayam"]{height:40px}
+#inCart{display:none}

@@ -2,6 +2,7 @@ const $ = id => document.getElementById(id);
 const rp = n => "Rp" + n.toLocaleString("id-ID");
 const src = m => `assets/${m.id}.webp`;
 const ALL = Object.values(MENU).flat();
+const full = m => m.porsi ? `${m.nama} (${m.porsi})` : m.nama;
 
 let cat = "makanan", pos = 0, target = 0, sel = -1, raf = 0;
 const mid = c => Math.floor((MENU[c].length - 1) / 2);
@@ -22,7 +23,7 @@ function build() {
     el.className = "item";
     el.dataset.i = i;
     el.setAttribute("role", "option");
-    el.setAttribute("aria-label", `${m.nama} ${rp(m.harga)}`);
+    el.setAttribute("aria-label", `${full(m)} ${rp(m.harga)}`);
     el.innerHTML = `<img src="${src(m)}" alt=""><i></i>`;
     wheel.append(el);
   });
@@ -72,12 +73,12 @@ function select(i) {
     setTimeout(() => o.remove(), 260);
   });
   const img = new Image();
-  img.src = src(m); img.alt = m.nama;
+  img.src = src(m); img.alt = full(m);
   hero.append(img);
   $("app").style.setProperty("--tint", m.warna);
   $("count").textContent = `${cat} · ${i + 1}/${list().length}`;
   $("name").textContent = m.nama;
-  $("price").textContent = rp(m.harga);
+  $("price").textContent = (m.porsi ? m.porsi + " · " : "") + rp(m.harga);
   const t = $("text"); t.classList.remove("swap"); void t.offsetWidth; t.classList.add("swap");
   render();
 }
@@ -152,10 +153,10 @@ function render() {
   [...wheel.children].forEach((el, i) => el.querySelector("i").textContent = cart[list()[i].id] || "");
   $("list").innerHTML = chosen().map(m => `
     <li><img src="${src(m)}" alt="">
-      <div>${m.nama}<span>${rp(m.harga * cart[m.id])}</span></div>
-      <button class="round minus" data-id="${m.id}" data-n="-1" aria-label="Kurangi ${m.nama}">−</button>
+      <div>${full(m)}<span>${rp(m.harga * cart[m.id])}</span></div>
+      <button class="round minus" data-id="${m.id}" data-n="-1" aria-label="Kurangi ${full(m)}">−</button>
       <b>${cart[m.id]}</b>
-      <button class="round plus" data-id="${m.id}" data-n="1" aria-label="Tambah ${m.nama}">+</button>
+      <button class="round plus" data-id="${m.id}" data-n="1" aria-label="Tambah ${full(m)}">+</button>
     </li>`).join("") || `<li class="empty">Belum ada pesanan</li>`;
 }
 
@@ -194,7 +195,7 @@ addEventListener("keydown", e => e.key === "Escape" && sheet(false));
 function order() {
   if (!count()) return;
   const buyer = $("buyer").value.trim(), note = $("note").value.trim();
-  const lines = chosen().map((m, i) => `${i + 1}. ${m.nama} x${cart[m.id]} = ${rp(m.harga * cart[m.id])}`);
+  const lines = chosen().map((m, i) => `${i + 1}. ${full(m)} x${cart[m.id]} = ${rp(m.harga * cart[m.id])}`);
   const msg = [`Halo ${STORE_NAME}, saya mau pesan:`, "", ...lines, "", `*Total: ${rp(total())}*`,
     buyer && `Nama: ${buyer}`, note && `Catatan: ${note}`].filter(x => x === "" || x).join("\n");
   location.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
